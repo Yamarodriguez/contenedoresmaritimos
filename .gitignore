@@ -6,3 +6,4 @@ referencia/
 informes/*.json
 capturas/
 .claude/
+informes/**/*.xlsx

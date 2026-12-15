@@ -99,6 +99,10 @@ Páginas con tráfico (Search Console, últimos 3 meses): /salta/, /ferrol/,
 - Pendiente de Yama: WhatsApp/teléfono de Argentina y precios propios en dólares (las páginas nuevas usan las
   mismas cifras en dólares que ya daba el original).
 
+## Precios (14-12-2026)
+- Una sola lista en España (aprobado por Yama): las cifras de la tabla de /precios/ en las 171 páginas que daban las antiguas (51 de ellas en dólares). Regla en scripts/erratas.mjs (preciosUnificados), la aplica `node scripts/unificar-precios.mjs` y el comprobador de contenido la acepta. Si se rehacen las páginas desde referencia/, volver a ejecutarlo. Argentina sigue con sus cifras en dólares.
+- Análisis SEO del 10-12-2026: informes/analisis-seo-10-12/ (solo en local: lleva datos de Search Console y el repositorio es público).
+
 ## Estado (se actualiza al cerrar cada fase)
 - Fase actual: 3 (diseño A aplicado a todas las páginas; falta que Yama lo revise en la web de pruebas) — antes, Fase 0: falta: kit/ y analisis/ en la carpeta del proyecto,
   ficha de marca y datos del negocio, confirmar inventario y regla del H1.

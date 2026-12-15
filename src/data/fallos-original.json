@@ -29,5 +29,9 @@
   "paginas": {
    "avila": "Contenedores Marítimos Ávila ✅ Precio de un contenedor marítimo de 20 o 40 pies en Ávila, nuevo o de segunda mano ✅ Venta, alquiler y transporte"
   }
+ },
+ "precios_unificados_espana": {
+  "descripcion": "Una sola lista de precios en las páginas de España, a petición de Yama (14-12-2026, informe informes/analisis-seo-10-12/). Los precios antiguos del original (20 pies usado 1000-2500, nuevo 1500-3000; 40 pies usado 1500-3500, nuevo 1700-4000; en /de-40-pies/ 2000-4000 y 2500-5000; en 51 páginas de España, en dólares) pasan a las cifras de la tabla de /precios/ (mercado de octubre de 2026, sin IVA ni transporte): 20 pies usado 1.200-2.000 €, nuevo 2.200-3.500 €; 40 pies usado 1.500-2.800 €, nuevo 3.500-5.500 €. En la lista de /precios/ cambian solo las cuatro filas del contenedor estándar. Solo cambian cifras y moneda; Argentina no se toca. Regla: scripts/erratas.mjs (preciosUnificados); aplicar: node scripts/unificar-precios.mjs.",
+  "paginas": 171
  }
 }

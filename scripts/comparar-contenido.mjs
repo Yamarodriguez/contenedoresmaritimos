@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { rutaNueva, rutaVieja, enlaceComparable } from './rutas-ar.mjs';
-import { textoSinFabricacion } from './erratas.mjs';
+import { textoSinFabricacion, preciosUnificados } from './erratas.mjs';
 
 const viva = JSON.parse(fs.readFileSync('estructura-viva.json', 'utf8'));
 const paginas = Array.isArray(viva) ? viva : Object.values(viva);
@@ -86,7 +86,7 @@ for (const p of paginas) {
   // y «en alguna provincia de España» pasa a «de Argentina»
   const refTexto = (rutaNueva(ruta) === 'ar' || rutaNueva(ruta).startsWith('ar/'))
     ? fs.readFileSync(ref, 'utf8').replace(/\beuros\b/g, 'dólares').replace(/provincia de España/g, 'provincia de Argentina')
-    : fs.readFileSync(ref, 'utf8');
+    : preciosUnificados(fs.readFileSync(ref, 'utf8')); // cambio aprobado (14-12-2026): una sola lista de precios en España
   const a = bloquesDe(textoSinFabricacion(refTexto)); // cambio aprobado: sin «fabricación» ni «fabricantes»
   const nuevoHtml = fs.readFileSync(nueva, 'utf8');
   const b = bloquesDe(nuevoHtml).join(' | ');
