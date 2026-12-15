@@ -8,10 +8,10 @@ import { conFotosDeSeccion } from './fotos';
 import { agrupar, type Bloque, type Trozo } from './agrupar';
 import serviciosDatos from '../data/servicios-paginas.json';
 import fotos from '../data/fotos-seccion.json';
-import { resumenDe, tablaDe } from './fichas';
+import { resumenDe, tablaDe, tablasExtraDe } from './fichas';
 import { extrasCiudad, textosExtra } from './ciudades';
 import { paraPais } from './rutas';
-import faqPaginas from '../data/faq-paginas.json';
+import { faqDe } from './faq';
 
 export type Seccion = { tipo: 'seccion'; titular?: Bloque; imagen?: Bloque; cuerpo: Trozo[] };
 export type Consulta = { tipo: 'consulta'; titular: Bloque; texto: Bloque; formulario: Bloque };
@@ -69,7 +69,7 @@ export function armarPagina(bloques: Bloque[], opciones: { servicios?: boolean; 
   if (trasConsulta.length) elementos.push({ tipo: 'seccion', cuerpo: agrupar(trasConsulta) });
 
   // Secciones: cada H2 (con su foto pegada) y su cuerpo.
-  const conFotos = conFotosDeSeccion(desde);
+  const conFotos = conFotosDeSeccion(desde, opciones.slug);
   const grupos: { titular: Bloque; imagen?: Bloque; cuerpo: Bloque[] }[] = [];
   for (let i = 0; i < conFotos.length; i++) {
     const b = conFotos[i];
@@ -118,17 +118,25 @@ export function armarPagina(bloques: Bloque[], opciones: { servicios?: boolean; 
     }
   }
 
+  // Tablas añadidas (fichas.json → tablasExtra): dentro de una sección del original o en una nueva detrás.
+  for (const t of tablasExtraDe(opciones.slug)) {
+    const i = elementos.findIndex((e) => e.tipo === 'seccion' && new RegExp(t.en ?? t.tras ?? '', 'i').test(e.titular?.text || ''));
+    if (i < 0) continue;
+    const trozos = t.bloques.map((bloque) => ({ tipo: 'bloque' as const, bloque }));
+    if (t.en) (elementos[i] as Seccion).cuerpo.push(...trozos);
+    else elementos.splice(i + 1, 0, { tipo: 'seccion', titular: { type: 'heading', tag: 'h2', text: t.h2, nuevo: true }, imagen: t.imagen && { type: 'image', ...t.imagen, nuevo: true }, cuerpo: trozos });
+  }
+
   // Preguntas frecuentes añadidas al final de las páginas principales (faq-paginas.json).
   // Las versiones de Argentina (ficha = página de España) llevan su mismo resumen, tabla y preguntas.
   // Las de ciudad (de momento Ávila) llevan su propia foto, con la palabra clave en nombre y alt.
-  const ficha = opciones.ficha ?? opciones.slug;
-  const faq = ficha ? (faqPaginas as Record<string, { tema: string; imagen?: { src: string; alt: string }; faq: string[][] }>)[ficha] : undefined;
+  const faq = faqDe(opciones.slug, opciones.ficha);
   if (faq) {
-    const foto = faq.imagen ?? fotos.comprar;
+    const foto: { src: string; alt: string; ajuste?: string } = faq.imagen ?? fotos.comprar;
     elementos.push({
       tipo: 'seccion',
       titular: { type: 'heading', tag: 'h2', text: `Preguntas frecuentes sobre ${faq.tema}`, nuevo: true },
-      imagen: { type: 'image', src: foto.src, alt: foto.alt, nuevo: true },
+      imagen: { type: 'image', src: foto.src, alt: foto.alt, ajuste: foto.ajuste, nuevo: true },
       cuerpo: faq.faq.flatMap(([q, a]) => [
         { tipo: 'bloque' as const, bloque: { type: 'heading', tag: 'h3', text: q, nuevo: true } },
         { tipo: 'bloque' as const, bloque: { type: 'text', html: `<p>${a}</p>`, nuevo: true } },
@@ -153,6 +161,7 @@ export function armarPagina(bloques: Bloque[], opciones: { servicios?: boolean; 
   }
 
   // Respuesta corta y tabla técnica al principio (lo primero que leen Google y las IA).
+  const ficha = opciones.slug && resumenDe(opciones.slug) ? opciones.slug : opciones.ficha ?? opciones.slug;
   if (ficha) {
     const arriba: Elemento[] = [];
     const r = resumenDe(ficha);

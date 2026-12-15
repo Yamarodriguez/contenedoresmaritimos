@@ -1,5 +1,5 @@
 {
-  "_nota": "Fichas técnicas y resúmenes (AEO) añadidos por Claude. Medidas: valores ISO habituales en metros, kg y m³; varían según fabricante y año (lo dice la nota de cada tabla). Los precios del resumen de /precios/ son los de la propia lista orientativa de esa página. Fuentes: DHL (tipos y tamaños de contenedores de carga) e iContainers (tipos de contenedores y dimensiones).",
+  "_nota": "Fichas técnicas y resúmenes (AEO) añadidos por Claude. Medidas: valores ISO habituales en metros, kg y m³; varían según fabricante y año (lo dice la nota de cada tabla). Los precios del resumen de /precios/ son los de la propia lista orientativa de esa página. Fuentes: DHL (tipos y tamaños de contenedores de carga) e iContainers (tipos de contenedores y dimensiones). «tablasExtra» añade tablas dentro de una sección del original («en») o en una sección nueva detrás de ella («tras»). Una clave «…-ar» manda sobre la de España en la versión de Argentina.",
   "contenedores": {
     "10": {
       "nombre": "10 pies Dry Van",
@@ -259,6 +259,62 @@
       }
     },
     "de-20-pies": {
+      "resumen": "Un contenedor marítimo de 20 pies (unos 6 metros) mide por fuera 6,06 × 2,44 × 2,59 m, tiene unos 33 m³ de volumen interior y pesa vacío unos 2.230 kg. Cuesta entre 1.200 y 2.000 € de segunda mano y entre 2.200 y 3.500 € nuevo, sin IVA ni transporte (precios orientativos, revisados en octubre de 2026). Es el tamaño de referencia (1 TEU) y el más fácil de transportar y colocar.",
+      "tabla": {
+        "h2": "Ficha técnica del contenedor de 20 pies",
+        "tipos": [
+          "20"
+        ]
+      },
+      "tablasExtra": [
+        {
+          "en": "^Modelos de container",
+          "h3": "Medidas del contenedor de 20 pies por modelo",
+          "tipos": [
+            "20",
+            "20rf",
+            "20ot"
+          ]
+        },
+        {
+          "tras": "^Usos de los contenedores",
+          "h2": "¿Contenedor de 20 o de 40 pies?",
+          "texto": "El de 20 pies es más fácil de transportar y cabe en más sitios. El de 40 pies tiene el doble de espacio y sale más barato por metro cúbico. Compáralos antes de decidir o mira la página del <a href=\"/de-40-pies/\">contenedor de 40 pies</a>.",
+          "imagen": {
+            "src": "/img/de-20-pies/contenedor-de-20-o-40-pies.jpg",
+            "alt": "Medidas de un contenedor de 20 pies al lado de uno de 40 pies",
+            "ajuste": "contain"
+          },
+          "tipos": [
+            "20",
+            "40"
+          ],
+          "nombres": [
+            "20 pies",
+            "40 pies"
+          ],
+          "filas": [
+            [
+              "Superficie interior",
+              "≈ 14 m²",
+              "≈ 28 m²"
+            ],
+            [
+              "Precio usado",
+              "1.200 – 2.000 €",
+              "1.500 – 2.800 €"
+            ],
+            [
+              "Precio nuevo",
+              "2.200 – 3.500 €",
+              "3.500 – 5.500 €"
+            ]
+          ],
+          "nota": "Precios orientativos sin IVA ni transporte, revisados en octubre de 2026."
+        }
+      ]
+    },
+    "de-20-pies-ar": {
       "resumen": "Un contenedor marítimo de 20 pies mide por fuera 6,06 × 2,44 × 2,59 m, tiene unos 33 m³ de volumen interior y una tara de unos 2.200 kg. Es el tamaño de referencia (1 TEU) y el más fácil de transportar y colocar. Hay unidades nuevas y de segunda mano.",
       "tabla": {
         "h2": "Ficha técnica del contenedor de 20 pies",

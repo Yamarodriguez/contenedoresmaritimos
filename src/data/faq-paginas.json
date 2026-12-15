@@ -1,5 +1,5 @@
 {
-  "_nota": "Preguntas frecuentes AÑADIDAS al final de las páginas principales (el original no se toca), con datos estructurados FAQPage. Redactadas por Claude sin contradecir lo que dice cada página; precios = tabla de mercado 2026 aprobada por Yama (26-10-2026, informes/analisis-precios.md); medidas y pesos = fichas.json.",
+  "_nota": "Preguntas frecuentes AÑADIDAS al final de las páginas principales (el original no se toca), con datos estructurados FAQPage. Redactadas por Claude sin contradecir lo que dice cada página; precios = tabla de mercado 2026 aprobada por Yama (26-10-2026, informes/analisis-precios.md); medidas y pesos = fichas.json. Con «solo_es», la versión de Argentina no las hereda (llevan precios en euros).",
   "precios": {
     "tema": "precios de contenedores marítimos",
     "faq": [
@@ -182,6 +182,49 @@
       [
         "¿Puedo alquilar un contenedor marítimo en Ávila en vez de comprarlo?",
         "Sí: además de la venta, hay contenedores marítimos de alquiler en Ávila para almacenaje, obras o eventos. Pide presupuesto indicando cuánto tiempo lo necesitas y dónde hay que dejarlo."
+      ]
+    ]
+  },
+  "de-20-pies": {
+    "solo_es": true,
+    "tema": "el contenedor de 20 pies",
+    "imagen": {
+      "src": "/img/de-20-pies/preguntas-frecuentes-contenedor-de-20-pies.jpg",
+      "alt": "Contenedor de 20 pies azul con las puertas cerradas",
+      "ajuste": "contain"
+    },
+    "faq": [
+      [
+        "¿Cuánto cuesta un contenedor de 20 pies?",
+        "Según los precios de mercado revisados en octubre de 2026, entre 1.200 y 2.000 € si es usado y entre 2.200 y 3.500 € si es nuevo, sin IVA ni transporte. El transporte suele sumar entre 250 y 700 € en distancias cortas y entre 700 y 1.500 € en rutas largas."
+      ],
+      [
+        "¿Cuánto mide un contenedor de 20 pies en metros?",
+        "Por fuera mide 6,06 m de largo, 2,44 m de ancho y 2,59 m de alto."
+      ],
+      [
+        "¿Cuánto mide por dentro un contenedor de 20 pies?",
+        "Unos 5,90 m de largo, 2,35 m de ancho y 2,39 m de alto. Son casi 14 m² de suelo y unos 33 m³ de volumen. La puerta mide unos 2,34 m de ancho y 2,28 m de alto."
+      ],
+      [
+        "¿Cuánto pesa un contenedor de 20 pies vacío y cargado?",
+        "Vacío pesa unos 2.230 kg. Puede llevar unos 28.250 kg de carga, así que lleno llega como máximo a unos 30.480 kg. Por carretera el límite puede ser menor, según el camión."
+      ],
+      [
+        "¿Cuántos palés caben en un contenedor de 20 pies?",
+        "Normalmente, 11 palés europeos (1,20 × 0,80 m) o 10 americanos (1,20 × 1,00 m) en una sola altura. Depende de cómo se coloquen y de si la carga sobresale."
+      ],
+      [
+        "¿Es lo mismo un contenedor de 20 pies que uno de 6 metros?",
+        "Sí: 20 pies son unos 6 metros, así que se llama de las dos maneras. No lo confundas con «6 pies», que no llegan a 2 metros."
+      ],
+      [
+        "¿Hay contenedores de 20 pies High Cube o con apertura lateral?",
+        "Sí. El High Cube es unos 30 cm más alto que el estándar, y el open side se abre por un lateral para cargar con más comodidad. Pide presupuesto para saber el precio y la disponibilidad."
+      ],
+      [
+        "¿Puedo comprar un contenedor de 20 pies de segunda mano?",
+        "Sí, es la opción más barata. Antes de comprarlo, revisa el suelo, las puertas y que no entre agua, y pregunta si el certificado CSC está en vigor si vas a usarlo para transportar mercancía."
       ]
     ]
   }

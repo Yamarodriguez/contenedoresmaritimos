@@ -13,8 +13,10 @@ const titulo = (h) => decode((h.match(/<title>([^<]*)<\/title>/i) || [])[1]);
 const descripcion = (h) => decode((h.match(/<meta name="description" content="([^"]*)"/i) || [])[1]);
 
 const viva = JSON.parse(fs.readFileSync('estructura-viva.json', 'utf8'));
-// Descripciones cambiadas a petición de Yama (fallos-original.json → descripciones_nuevas).
-const nuevas = JSON.parse(fs.readFileSync('src/data/fallos-original.json', 'utf8')).descripciones_nuevas?.paginas ?? {};
+// Títulos y descripciones cambiados a petición de Yama (fallos-original.json → titulos_nuevos, descripciones_nuevas).
+const cambios = JSON.parse(fs.readFileSync('src/data/fallos-original.json', 'utf8'));
+const nuevas = cambios.descripciones_nuevas?.paginas ?? {};
+const titulosNuevos = cambios.titulos_nuevos?.paginas ?? {};
 const paginas = Array.isArray(viva) ? viva : Object.values(viva);
 const dif = [];
 let comparadas = 0;
@@ -25,7 +27,7 @@ for (const p of paginas) {
   if (!fs.existsSync(ref) || !fs.existsSync(nueva)) { dif.push(`${p.url}: falta ${!fs.existsSync(ref) ? 'referencia' : 'dist'}`); continue; }
   comparadas++;
   const a = fs.readFileSync(ref, 'utf8'), b = fs.readFileSync(nueva, 'utf8');
-  if (titulo(a) !== titulo(b)) dif.push(`${p.url}: título «${titulo(b)}» (original «${titulo(a)}»)`);
+  if ((titulosNuevos[ruta] ?? titulo(a)) !== titulo(b)) dif.push(`${p.url}: título «${titulo(b)}» (original «${titulo(a)}»)`);
   // Cambio aprobado: sin «fabricantes» en las descripciones (scripts/erratas.mjs).
   if ((nuevas[ruta] ?? textoSinFabricacion(descripcion(a))) !== descripcion(b)) dif.push(`${p.url}: descripción distinta`);
   for (const t of ['og:title', 'og:url', 'og:type']) if (!b.includes(`property="${t}"`)) dif.push(`${p.url}: falta ${t}`);

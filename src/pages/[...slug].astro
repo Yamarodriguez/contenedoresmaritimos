@@ -9,7 +9,7 @@ import { textoLegal } from '../lib/legales';
 import { migasDe } from '../lib/migas';
 import { extrasCiudad } from '../lib/ciudades';
 import { alternosDe } from '../lib/rutas';
-import faqPaginas from '../data/faq-paginas.json';
+import { faqDe } from '../lib/faq';
 
 export async function getStaticPaths() {
   const files = import.meta.glob('../content/pages/*.json', { eager: true });
@@ -27,7 +27,7 @@ const seo = seoDe(data.slug);
 const legal = data.blocks.length === 0 ? textoLegal(data.slug) : null;
 const bloques = legal ? [{ type: 'text', html: legal, nuevo: true }] : data.blocks;
 const pagina = armarPagina(bloques, { slug: data.slug, ficha: data.ar_de, pais: data.menu === 'argentina' ? 'ar' : 'es', servicios: !data.servicio && data.slug !== 'servicios-contenedores-maritimos' && !legal });
-const faqLista = data.faq ?? ((faqPaginas as Record<string, any>)[data.ar_de ?? data.slug]?.faq ?? []).map(([pregunta, respuesta]: string[]) => ({ pregunta, respuesta }));
+const faqLista = data.faq ?? (faqDe(data.slug, data.ar_de)?.faq ?? []).map(([pregunta, respuesta]: string[]) => ({ pregunta, respuesta }));
 const datos = faqLista.length ? [{ '@type': 'FAQPage', mainEntity: faqLista.map((f: any) => ({ '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta } })) }] : [];
 const h1 = data.blocks.find((b: any) => b.type === 'heading' && b.tag === 'h1');
 // En las páginas nuevas el título de Google es largo: la miga usa el H1.

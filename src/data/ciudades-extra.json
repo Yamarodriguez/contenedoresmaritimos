@@ -107,18 +107,42 @@
       {
         "seccion": "primera",
         "html": "Antes de comprar, lee nuestras guías: <a href=\"/que-revisar-contenedor-usado/\">qué revisar al comprar un contenedor usado</a> y <a href=\"/grados-contenedor-usado-certificado-csc/\">grados de un contenedor usado (CW, WWT, As-is) y certificado CSC</a>."
+      },
+      {
+        "seccion": "primera",
+        "html": "¿Quieres uno pequeño y fácil de colocar? Mira el <a href=\"/de-20-pies/\">contenedor de 20 pies de segunda mano</a>, con precio y medidas."
       }
     ],
     "precios": [
       {
         "seccion": "primera",
         "html": "¿Dudas entre nuevo o usado? Lee la guía <a href=\"/contenedor-maritimo-nuevo-o-usado/\">contenedor marítimo nuevo o usado</a>."
+      },
+      {
+        "seccion": "^Lista de precios",
+        "html": "¿Buscas ese tamaño en concreto? Mira el <a href=\"/de-20-pies/\">precio del contenedor de 20 pies</a>, con sus medidas, su peso y los palés que caben."
       }
     ],
     "contenedores-para-construccion": [
       {
         "seccion": "ubicaci|tener en cuenta",
         "html": "Más detalle sobre licencias y autorizaciones en la guía <a href=\"/permiso-poner-contenedor-terreno/\">¿necesito permiso para poner un contenedor en mi terreno?</a>"
+      }
+    ],
+    "de-20-pies": [
+      {
+        "seccion": "^Modelos de container",
+        "html": "También hay contenedores de 20 pies <a href=\"/high-cube/\">High Cube</a>, unos 30 cm más altos, y <a href=\"/open-side/\">open side, con apertura lateral</a>."
+      },
+      {
+        "seccion": "^Precios Contenedores",
+        "html": "Estos precios son orientativos, sin IVA ni transporte, y están revisados en octubre de 2026. El transporte suele sumar entre 250 y 700 € en distancias cortas y entre 700 y 1.500 € en rutas largas."
+      }
+    ],
+    "medidas": [
+      {
+        "seccion": "de 20 Pies",
+        "html": "Todos los datos de este tamaño, con peso, palés y precio, en <a href=\"/de-20-pies/\">medidas del contenedor de 20 pies</a>."
       }
     ]
   }

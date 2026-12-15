@@ -68,7 +68,7 @@ Páginas con tráfico (Search Console, últimos 3 meses): /salta/, /ferrol/,
   TXT openai-domain-verification, A ftp → 51.255.26.63).
 - GA4 G-K004KECS3H en todas las páginas (06-11-2026; src/data/site.json, lo pinta Base.astro).
 - PENDIENTE: sitemap.xml ya enviado por Yama en Search
-  Console (03-11-2026; Bing sin confirmar); prueba real del formulario (avisos en Netlify Forms); hosting viejo un mes más.
+  Console (03-11-2026; Bing sin confirmar); aviso por correo del formulario «consulta» configurado en Netlify Forms por Yama (12-11-2026); falta la prueba real (rellenar la web y comprobar que llega); hosting viejo un mes más.
 
 ## Ubicaciones nuevas (27-10-2026)
 - Tanda 1 (11) y tanda 2 (54: ciudades grandes, costa, islas y comunidades) en src/data/ciudades-nuevas.json; se generan con `node scripts/ciudades-nuevas.mjs && node scripts/geo-ciudades.mjs`. Foto principal y de H2 con la palabra clave en nombre y alt. Región de Murcia y Cabo de Palos no se crean (ya existen /murcia/ y La Manga: evitar canibalismo).
@@ -102,6 +102,12 @@ Páginas con tráfico (Search Console, últimos 3 meses): /salta/, /ferrol/,
 ## Precios (14-12-2026)
 - Una sola lista en España (aprobado por Yama): las cifras de la tabla de /precios/ en las 171 páginas que daban las antiguas (51 de ellas en dólares). Regla en scripts/erratas.mjs (preciosUnificados), la aplica `node scripts/unificar-precios.mjs` y el comprobador de contenido la acepta. Si se rehacen las páginas desde referencia/, volver a ejecutarlo. Argentina sigue con sus cifras en dólares.
 - Análisis SEO del 10-12-2026: informes/analisis-seo-10-12/ (solo en local: lleva datos de Search Console y el repositorio es público).
+
+## Página de 20 pies (15-12-2026)
+- Estudio en informes/estudio-20-pies/ (solo en local, como los demás de Search Console). Aprobado por Yama: mejorar /de-20-pies/ solo añadiendo: título y descripción nuevos (titulos_nuevos y descripciones_nuevas en fallos-original.json), resumen con precio, tabla por modelo y tabla 20 o 40 pies (tablasExtra en fichas.json), 8 preguntas (faq-paginas.json, «solo_es»), fotos propias (fotos-pagina.json) y enlaces desde /precios/, /medidas/ y /segunda-mano/ (ciudades-extra.json).
+- /ar/de-20-pies/ no cambia: conserva su resumen en la clave «de-20-pies-ar» de fichas.json. Falta hacerla en dólares.
+- NO crear páginas «contenedor 20 pies + ciudad» (riesgo de páginas puerta y canibalismo). Propuesto, sin aprobar: un apartado de 20 pies en Madrid, Valencia y Barcelona; medir 6-8 semanas antes de ampliar.
+- Los webp de las fotos nuevas hay que subirlos a Git: Netlify solo ejecuta `npm run build`, que no los crea.
 
 ## Estado (se actualiza al cerrar cada fase)
 - Fase actual: 3 (diseño A aplicado a todas las páginas; falta que Yama lo revise en la web de pruebas) — antes, Fase 0: falta: kit/ y analisis/ en la carpeta del proyecto,

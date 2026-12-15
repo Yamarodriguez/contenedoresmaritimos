@@ -1,0 +1,52 @@
+{
+ "_nota": "Fotos propias de una página para las secciones cuyo original no traía foto: página → H2 → foto, con la palabra clave en el nombre y en el alt. Las fotos del original no se tocan.",
+ "de-20-pies": {
+  "Contenedor de 20 pies: Dimensiones, Precios, Modelos y Usos": {
+   "src": "/img/de-20-pies/contenedor-de-20-pies.jpg",
+   "alt": "Contenedor de 20 pies azul visto desde las puertas",
+   "ajuste": "contain"
+  },
+  "Dimensiones y medidas de un contenedor de 20 pies": {
+   "src": "/img/de-20-pies/dimensiones-contenedor-de-20-pies.jpg",
+   "alt": "Contenedor de 20 pies con sus medidas: 6,058 m de largo, 2,438 m de ancho y 2,591 m de alto",
+   "ajuste": "contain"
+  },
+  "Modelos de container de 20 pies": {
+   "src": "/img/de-20-pies/modelos-de-container-de-20-pies.jpg",
+   "alt": "Containers de 20 pies de varios colores en fila"
+  },
+  "Usos de los contenedores marítimos de 20 pies": {
+   "src": "/img/de-20-pies/usos-de-los-contenedores-maritimos-de-20-pies.jpg",
+   "alt": "Contenedores marítimos de 20 y 40 pies apilados en un puerto"
+  },
+  "Medidas contenedores 20 pies": {
+   "src": "/img/de-20-pies/medidas-contenedores-20-pies.jpg",
+   "alt": "Medidas de los contenedores de 20 pies y de 40 pies",
+   "ajuste": "contain"
+  },
+  "Venta de contenedores 20 pies": {
+   "src": "/img/de-20-pies/venta-de-contenedores-20-pies.jpg",
+   "alt": "Venta de contenedores de 20 pies: grúa moviendo un contenedor en una terminal"
+  },
+  "Contenedores marítimos 20 pies segunda mano": {
+   "src": "/img/de-20-pies/contenedores-maritimos-20-pies-segunda-mano.jpg",
+   "alt": "Contenedores marítimos de 20 pies de segunda mano apilados"
+  },
+  "Construcciones con contenedores de 20 pies": {
+   "src": "/img/de-20-pies/construcciones-con-contenedores-de-20-pies.jpg",
+   "alt": "Construcción con contenedores de 20 pies, con terraza y ventanal"
+  },
+  "Comprar contenedor marítimo de 20 pies, Presupuestos!": {
+   "src": "/img/de-20-pies/comprar-contenedor-maritimo-de-20-pies.jpg",
+   "alt": "Comprar un contenedor marítimo de 20 pies: carga en la terminal"
+  },
+  "Transporte contenedores 20 pies": {
+   "src": "/img/de-20-pies/transporte-contenedores-20-pies.jpg",
+   "alt": "Transporte de contenedores de 20 pies en camión"
+  },
+  "Alquiler contenedores 20 pies": {
+   "src": "/img/de-20-pies/alquiler-contenedores-20-pies.jpg",
+   "alt": "Alquiler de contenedores de 20 pies"
+  }
+ }
+}

@@ -3,6 +3,7 @@
 // no, se añade la foto del tema, que sale de la propia página de servicio.
 // Todo lo añadido va marcado con `nuevo: true` (C2 lo acepta).
 import fotos from '../data/fotos-seccion.json';
+import fotosPagina from '../data/fotos-pagina.json';
 import type { Bloque } from './agrupar';
 
 const plano = (t = '') => t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -20,7 +21,8 @@ function fotoPara(titulo: string) {
   return f.general;
 }
 
-export function conFotosDeSeccion(bloques: Bloque[]): Bloque[] {
+export function conFotosDeSeccion(bloques: Bloque[], slug = ''): Bloque[] {
+  const propias = ((fotosPagina as Record<string, unknown>)[slug] ?? {}) as Record<string, { src: string; alt: string; ajuste?: string }>;
   const salida: Bloque[] = [];
   const esFoto = (b?: Bloque) => b?.type === 'image' && !b.href;
   for (let i = 0; i < bloques.length; i++) {
@@ -31,7 +33,7 @@ export function conFotosDeSeccion(bloques: Bloque[]): Bloque[] {
     if (esFoto(anterior)) { // la foto iba antes del titular: pasa a su banda
       salida.pop(); salida.push(b, anterior); continue;
     }
-    const f = fotoPara(b.text);
+    const f = propias[(b.text || '').trim()] ?? fotoPara(b.text);
     salida.push(b, { type: 'image', src: f.src, alt: f.alt, ajuste: f.ajuste, nuevo: true });
   }
   return salida;
